@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css">
+        <title>Change.org (unofficial) widget</title>
+    </head>
+    <body>
+        <div id="info" class="hidden">
+            <h1>Change.org (unofficial) widget</h1>
+            <p>Change.org hasn't had an embeddable widget for petitions for years now, so I made my own.</p>
+            <iframe src="about:blank" frameborder="0"></iframe>
+            <p>Above is a live example. If you're on desktop, resize your browser window to also see what it looks like in vertical.</p>
+            <p>There is no caching on the signature count, so it's always up to date. It will remain this way unless the API gets too much usage.</p>
+            <p>You can check out this project's terrible source code <a href="https://github.com/FrancescoRosi/change.org-widget">on GitHub</a> or <a href="https://ko-fi.com/FrancescoRosi">give me money</a> if you're feeling generous.</p>
+            <h2>Generate your own</h2>
+            <form>
+                <label for="petition-url">Petition URL:</label><br>
+                <input type="url" name="petition-url" id="petition-url" placeholder="https://www.change.org/p/... (no c.org links!)" pattern="^https?:\/\/(?:www\.)?change\.org\/p\/.{1,}$">
+                <p>Theme:</p>
+                <input type="radio" name="theme" id="auto-theme" checked><label for="auto-theme"> Automatic (based on system settings)</label><br>
+                <input type="radio" name="theme" id="light-theme"><label for="light-theme"> Light</label><br>
+                <input type="radio" name="theme" id="dark-theme"><label for="dark-theme"> Dark</label><br>
+                <button type="submit" href="#" id="generate-button">Generate</button>
+            </form>
+            <div id="generated-url" class="hidden">
+                <p>Your embed URL is:</p>
+                <input type="text" readonly id="embed-url">
+                <p>The widget is responsive and works fine in many sizes, but the recommended sizes are 1200x300 if used horizontally and 700x850 if used vertically.</p>
+            </div>
+        </div>
+        <div id="widget" class="auto hidden">
+            <div id="image-container">
+                <div id="image"></div>
+                <div id="background-image"></div>
+                <div id="unofficial-disclaimer">
+                    <span id="small-disclaimer">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"><path fill="currentColor" d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"></path></svg>
+                        Unofficial widget
+                    </span>
+                    <span id="full-disclaimer">This widget uses data from Change.org, but it's an <a href="https://github.com/FrancescoRosi/change.org-widget" target="_blank">independent project</a> and it isn't endorsed by or affiliated with Change.org.</span>
+                </div>
+            </div>
+            <div id="petition-data">
+                <div id="petition-info">
+                    <h1 id="title"></h1>
+                    <p id="starter"></p>
+                </div>
+                <div id="petition-signatures">
+                    <div id="progress">
+                        <div id="current-progress"></div>
+                        <div id="total-progress"></div>
+                    </div>
+                    <div id="signature-info">
+                        <div id="signature-count"></div>
+                        <a id="sign-button" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3 19 18"><path fill="currentColor" d="M9.75 20.85c1.78-.7 1.39-2.63.49-3.85c-.89-1.25-2.12-2.11-3.36-2.94A9.8 9.8 0 0 1 4.54 12c-.28-.33-.85-.94-.27-1.06c.59-.12 1.61.46 2.13.68c.91.38 1.81.82 2.65 1.34l1.01-1.7C8.5 10.23 6.5 9.32 4.64 9.05c-1.06-.16-2.18.06-2.54 1.21c-.32.99.19 1.99.77 2.77c1.37 1.83 3.5 2.71 5.09 4.29c.34.33.75.72.95 1.18c.21.44.16.47-.31.47c-1.24 0-2.79-.97-3.8-1.61l-1.01 1.7c1.53.94 4.09 2.41 5.96 1.79m11.09-15.6c.22-.22.22-.58 0-.79l-1.3-1.3a.56.56 0 0 0-.78 0l-1.02 1.02l2.08 2.08M11 10.92V13h2.08l6.15-6.15l-2.08-2.08z"></path></svg> Sign now on change.org</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="script.js"></script>
+    </body>
+</html>

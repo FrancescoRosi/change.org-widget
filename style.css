@@ -1,0 +1,306 @@
+@font-face {
+    font-display: swap; 
+    font-family: "Commissioner";
+    font-style: normal;
+    font-weight: 400;
+    src: url("fonts/commissioner-v24-latin-regular.woff2") format("woff2"); 
+}
+@font-face {
+    font-display: swap; 
+    font-family: "Commissioner";
+    font-style: normal;
+    font-weight: 600;
+    src: url("fonts/commissioner-v24-latin-600.woff2") format("woff2"); 
+}
+@font-face {
+    font-display: swap;
+    font-family: "Commissioner";
+    font-style: normal;
+    font-weight: 700;
+    src: url("fonts/commissioner-v24-latin-700.woff2") format("woff2"); 
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: "Commissioner", Inter, "SF Pro", "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #403A49;
+    color: white;
+    overflow: hidden;
+}
+h1, p {
+    margin: 0.5rem 0;
+}
+iframe {
+    width: 100%;
+    height: 300px;
+    margin: 1rem 0;
+}
+input {
+    outline: none;
+    border: none;
+    background: white;
+    font-family: monospace;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    max-width: calc(100% - 2rem);
+}
+input[type="url"], input[type="text"] {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+input[type="text"] {
+    margin-top: 0;
+    background: black;
+    color: white;
+}
+#generated-url {
+    margin-top: 1.5rem;
+}
+#info {
+    padding: 0.5rem 1rem;
+    max-width: 75rem;
+    margin: auto;
+}
+.hidden {
+    display: none !important;
+}
+#widget {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    background: white;
+    color: #403A49;
+    overflow: hidden;
+}
+#image-container {
+    background-color: #DBD9DB;
+}
+#image-container, #image, #background-image {
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    max-width: 50%;
+}
+#image, #background-image {
+    position: absolute;
+    top: 0;
+}
+#image {
+    z-index: 2;
+}
+#background-image {
+    background-size: cover;
+    filter: brightness(0.25);
+}
+#petition-data {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.5rem 2rem;
+}
+#petition-info #title {
+    line-height: 116.7%;
+    font-size: 2.75vw;
+}
+#starter {
+    margin-top: 0.5rem;
+}
+#current-progress, #total-progress {
+    height: 8px;
+    border-radius: 4px;
+}
+#current-progress {
+    position: relative;
+    top: 8px;
+    background: #EC2C22;
+    max-width: 100%;
+    width: 0%;
+}
+#total-progress {
+    background: #DBD9DB;
+}
+#signature-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+#signature-count {
+    min-width: 10rem;
+    margin-top: 0.5rem;
+}
+#generate-button, #sign-button {
+    font: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    height: -webkit-fill-available;
+    line-height: 100%;
+    background: #EC2C22;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 700;
+    color: #fff;
+    padding: 0.5rem 0.75rem;
+    font-size: min(1.25rem, 3vw);
+    text-align: left;
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+#sign-button svg {
+    height: min(1.25rem, 3vw);
+}
+#unofficial-disclaimer {
+    z-index: 3;
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.75rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    line-height: 100%;
+    overflow: hidden;
+    transition: 350ms;
+    transform: translateY(calc(100% - 2.25rem));
+}
+#unofficial-disclaimer svg {
+    height: 1.25rem;
+}
+#unofficial-disclaimer a, #info a {
+    color: white;
+}
+#unofficial-disclaimer #small-disclaimer {
+    padding: 0.5rem;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 1;
+    transition: 350ms;
+    background: rgba(21, 19, 24, 0.75);
+    border-radius: 2.25rem;
+    cursor: pointer;
+}
+#unofficial-disclaimer #full-disclaimer {
+    max-width: min(100vh, calc(50vw - 3rem));
+    margin-top: 0.5rem;
+    transition: 350ms;
+    background: rgba(21, 19, 24, 0.75);
+    padding: 0.5rem;
+    line-height: 1.2;
+    opacity: 0;
+    user-select: none;
+    pointer-events: none;
+}
+#unofficial-disclaimer.active {
+    transform: translateY(0%);
+}
+#unofficial-disclaimer.active #small-disclaimer {
+    border-radius: 0.5rem;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 0rem;
+}
+#unofficial-disclaimer.active #full-disclaimer {
+    margin-top: 0;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    opacity: 1;
+    user-select: initial;
+    pointer-events: initial;
+}
+#victory {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+#victory svg {
+    height: 1.5rem;
+    min-width: 1.5rem;
+}
+@media screen and (prefers-color-scheme: dark) {
+    #widget.auto {
+        color: #fff;
+        background: #151318;
+    }
+}
+@media screen and (max-width: 100vh) {
+    #widget {
+        flex-direction: column;
+    }
+    #image-container, #image, #background-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+    #petition-data {
+        width: auto;
+        height: 100%;
+    }
+    #petition-info #title {
+        font-size: 5vw;
+    }
+    #unofficial-disclaimer {
+        transform: translateY(calc(-100% + 2.25rem));
+        top: 0.5rem;
+        bottom: auto;
+    }
+    #unofficial-disclaimer #small-disclaimer {
+        order: 2;
+    }
+    #unofficial-disclaimer #full-disclaimer {
+        max-width: 50vw;
+    }
+    #unofficial-disclaimer.active #small-disclaimer {
+        border-radius: 0;
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+        padding-top: 0rem;
+        padding-bottom: 0.5rem;
+    }
+    #unofficial-disclaimer.active #full-disclaimer {
+        border-top-left-radius: 0.5rem;
+        border-bottom-left-radius: 0;
+    }
+    #sign-button {
+        font-size: min(1.25rem, 5vw);
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+    #sign-button svg {
+        height: min(1.25rem, 5vw);
+    }
+    #signature-count {
+        width: 100%;
+    }
+    #widget br {
+        display: none;
+    }
+    #petition-signatures.is-victory {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    iframe {
+        height: 36rem;
+    }
+}
+#widget.dark {
+    color: #fff;
+    background: #151318;
+}
