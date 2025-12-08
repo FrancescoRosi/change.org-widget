@@ -20,7 +20,7 @@ if (location.search && searchParams.slug) {
     } else {
         widget.querySelector("#petition-signatures").classList.add("is-victory");
         widget.querySelector("#petition-signatures").innerHTML = `<div id="victory">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0.85 18 20.15"><path fill="currentColor" d="M5 21V4h6.25q-.125.475-.187.938T11 5.85q0 3.025 2.1 5.013T18 12.85q.5 0 1-.075t1-.225V16h-7l-.4-2H7v7zM18 .85q2.075 0 3.538 1.463T23 5.85t-1.463 3.538T18 10.85t-3.537-1.462T13 5.85t1.463-3.537T18 .85m-.725 7.25l3.475-3.45L19.7 3.6l-2.425 2.375L16.3 5l-1.05 1.075z"></path></svg> This petition made change with ${petitionInfo.signatures} supporters!
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0.85 18 20.15"><path fill="currentColor" d="M5 21V4h6.25q-.125.475-.187.938T11 5.85q0 3.025 2.1 5.013T18 12.85q.5 0 1-.075t1-.225V16h-7l-.4-2H7v7zM18 .85q2.075 0 3.538 1.463T23 5.85t-1.463 3.538T18 10.85t-3.537-1.462T13 5.85t1.463-3.537T18 .85m-.725 7.25l3.475-3.45L19.7 3.6l-2.425 2.375L16.3 5l-1.05 1.075z"></path></svg> This petition made change with ${new Intl.NumberFormat().format(petitionInfo.signatures)} supporters!
         </div>
         <a id="sign-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 4 19.5 17"><path fill="currentColor" d="M12 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-4h3l5 4V4zm9.5 4c0 1.71-.96 3.26-2.5 4V8c1.53.75 2.5 2.3 2.5 4"></path></svg>Read its latest updates</a>`;
     };
