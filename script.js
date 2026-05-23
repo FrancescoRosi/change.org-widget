@@ -5,7 +5,7 @@ const searchParams = Object.fromEntries(new URLSearchParams(location.search));
 if (location.search && searchParams.slug) {
     widget.classList.remove("hidden");
     if (searchParams.theme) widget.className = searchParams.theme;
-    const petitionInfo = await fetch(`https://change-org-api.up.railway.app/p/${searchParams.slug}`)
+    const petitionInfo = await fetch(`https://change.org-api.francescoro.si/p/${searchParams.slug}`)
         .then(response => response.json());
 
     if (petitionInfo.image) {
